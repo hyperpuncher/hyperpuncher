@@ -20,25 +20,44 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
+      - uses: actions/checkout@v7
+
       - uses: hyperpuncher/stats@v1
         with:
-          theme: catppuccin_latte aura
+          theme: iris_light iris_dark
           token: ${{ secrets.STATS_TOKEN || github.token }}
-          # exclude_repos: some-repo
+          readme: README.md
+          pins: pi-ui leantube spoti stuff yoink frag datastar-lsp
 
-      # publish to a branch, as a commit with no parent, so the branch is always
-      # one commit deep and your default branch and contribution graph stay clean
       - name: Publish
         run: |
           set -euo pipefail
-          blob=$(gh api "repos/$GITHUB_REPOSITORY/git/blobs" \
-            -f content="$(base64 -w0 profile/card.svg)" -f encoding=base64 --jq .sha)
-          tree=$(gh api "repos/$GITHUB_REPOSITORY/git/trees" \
-            -f "tree[][path]=card.svg" -f "tree[][mode]=100644" \
-            -f "tree[][type]=blob" -f "tree[][sha]=$blob" --jq .sha)
-          commit=$(gh api "repos/$GITHUB_REPOSITORY/git/commits" \
-            -f message="chore: update card" -f tree="$tree" --jq .sha)
-          gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/heads/card" \
-            -f sha="$commit" -F force=true 2>/dev/null \
-            || gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" \
-              -f ref=refs/heads/card -f sha="$commit"
+          entries=()
+          for f in profile/card.svg profile/pins/*.svg; do
+            [ -f "$f" ] || continue
+            rel="${f#profile/}"
+            sha=$(gh api "repos/$GITHUB_REPOSITORY/git/blobs" \
+              -f content="$(base64 -w0 "$f")" -f encoding=base64 --jq .sha)
+            entries+=("$(jq -n --arg p "$rel" --arg s "$sha" '{path:$p,mode:"100644",type:"blob",sha:$s}')")
+          done
+          tree=$(printf '%s\n' "${entries[@]}" | jq -s '{tree:.}' \
+            | gh api "repos/$GITHUB_REPOSITORY/git/trees" --input - --jq .sha)
+          if [ "$tree" != "$(gh api "repos/$GITHUB_REPOSITORY/git/commits/card" \
+            --jq .tree.sha 2>/dev/null)" ]; then
+            commit=$(gh api "repos/$GITHUB_REPOSITORY/git/commits" \
+              -f message="chore: update card" -f tree="$tree" --jq .sha)
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/heads/card" \
+              -f sha="$commit" -F force=true 2>/dev/null \
+              || gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" \
+                -f ref=refs/heads/card -f sha="$commit"
+          else
+            echo "card unchanged"
+          fi
+
+          if ! git diff --quiet README.md; then
+            cur=$(gh api "repos/$GITHUB_REPOSITORY/contents/README.md" --jq .sha)
+            gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/README.md" \
+              -f message="chore: update pins in README" \
+              -f content="$(base64 -w0 README.md)" \
+              -f sha="$cur" >/dev/null
+          fi
