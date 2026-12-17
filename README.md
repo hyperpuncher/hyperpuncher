@@ -8,5 +8,7 @@
 <a href="https://github.com/hyperpuncher/stuff"><img alt="stuff" src="https://raw.githubusercontent.com/hyperpuncher/hyperpuncher/card/pins/stuff.svg"></a><br>
 <a href="https://github.com/hyperpuncher/yoink"><img alt="yoink" src="https://raw.githubusercontent.com/hyperpuncher/hyperpuncher/card/pins/yoink.svg"></a><br>
 <a href="https://github.com/hyperpuncher/frag"><img alt="frag" src="https://raw.githubusercontent.com/hyperpuncher/hyperpuncher/card/pins/frag.svg"></a><br>
+<a href="https://github.com/hyperpuncher/chough"><img alt="chough" src="https://raw.githubusercontent.com/hyperpuncher/hyperpuncher/card/pins/chough.svg"></a><br>
+<a href="https://github.com/hyperpuncher/iq"><img alt="iq" src="https://raw.githubusercontent.com/hyperpuncher/hyperpuncher/card/pins/iq.svg"></a><br>
 <a href="https://github.com/hyperpuncher/datastar-lsp"><img alt="datastar-lsp" src="https://raw.githubusercontent.com/hyperpuncher/hyperpuncher/card/pins/datastar-lsp.svg"></a>
 </div>
