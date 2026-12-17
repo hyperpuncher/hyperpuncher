@@ -1,3 +1,12 @@
-### hello there 👽
-
-![my stats](https://raw.githubusercontent.com/hyperpuncher/hyperpuncher/card/card.svg)
+<div align="center">
+<img alt="hyperpuncher's GitHub Stats" src="https://raw.githubusercontent.com/hyperpuncher/hyperpuncher/card/card.svg">
+<br><br>
+<img alt="pinned repositories" src="https://raw.githubusercontent.com/hyperpuncher/hyperpuncher/card/pins/header.svg"><br>
+<a href="https://github.com/hyperpuncher/pi-ui"><img alt="pi-ui" src="https://raw.githubusercontent.com/hyperpuncher/hyperpuncher/card/pins/pi-ui.svg"></a><br>
+<a href="https://github.com/hyperpuncher/leantube"><img alt="leantube" src="https://raw.githubusercontent.com/hyperpuncher/hyperpuncher/card/pins/leantube.svg"></a><br>
+<a href="https://github.com/hyperpuncher/spoti"><img alt="spoti" src="https://raw.githubusercontent.com/hyperpuncher/hyperpuncher/card/pins/spoti.svg"></a><br>
+<a href="https://github.com/hyperpuncher/stuff"><img alt="stuff" src="https://raw.githubusercontent.com/hyperpuncher/hyperpuncher/card/pins/stuff.svg"></a><br>
+<a href="https://github.com/hyperpuncher/yoink"><img alt="yoink" src="https://raw.githubusercontent.com/hyperpuncher/hyperpuncher/card/pins/yoink.svg"></a><br>
+<a href="https://github.com/hyperpuncher/frag"><img alt="frag" src="https://raw.githubusercontent.com/hyperpuncher/hyperpuncher/card/pins/frag.svg"></a><br>
+<a href="https://github.com/hyperpuncher/datastar-lsp"><img alt="datastar-lsp" src="https://raw.githubusercontent.com/hyperpuncher/hyperpuncher/card/pins/datastar-lsp.svg"></a>
+</div>
