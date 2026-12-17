@@ -27,7 +27,7 @@ jobs:
           theme: iris_light iris_dark
           token: ${{ secrets.STATS_TOKEN || github.token }}
           readme: README.md
-          pins: pi-ui leantube spoti stuff yoink frag datastar-lsp
+          pins: pi-ui leantube spoti stuff yoink frag chough iq datastar-lsp
 
       - name: Publish
         run: |
