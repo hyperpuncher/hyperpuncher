@@ -11,5 +11,6 @@
 <a href="https://github.com/hyperpuncher/chough"><img alt="chough" src="https://raw.githubusercontent.com/hyperpuncher/hyperpuncher/card/pins/chough.svg"></a><br>
 <a href="https://github.com/hyperpuncher/iq"><img alt="iq" src="https://raw.githubusercontent.com/hyperpuncher/hyperpuncher/card/pins/iq.svg"></a><br>
 <a href="https://github.com/hyperpuncher/rift"><img alt="rift" src="https://raw.githubusercontent.com/hyperpuncher/hyperpuncher/card/pins/rift.svg"></a><br>
+<a href="https://github.com/hyperpuncher/qr"><img alt="qr" src="https://raw.githubusercontent.com/hyperpuncher/hyperpuncher/card/pins/qr.svg"></a><br>
 <a href="https://github.com/hyperpuncher/datastar-lsp"><img alt="datastar-lsp" src="https://raw.githubusercontent.com/hyperpuncher/hyperpuncher/card/pins/datastar-lsp.svg"></a>
 </div>
