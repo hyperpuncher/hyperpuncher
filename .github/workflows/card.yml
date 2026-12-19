@@ -2,7 +2,7 @@ name: Update card
 
 on:
   schedule:
-    - cron: "17 4 * * *" # daily, avoid :00 when the queue is busy
+    - cron: "17 4,16 * * *" # twice daily, avoid :00 when the queue is busy
   workflow_dispatch:
 
 permissions: {}
